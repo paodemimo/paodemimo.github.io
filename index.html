@@ -656,7 +656,7 @@ function atualizar(){
     : '<div class="vazio">' + (pedidoEnviado ? (ev ? "Orçamento enviado! 💚<br>Se quiser, monte uma nova encomenda." : nt ? "Encomenda enviada! 💚<br>Respondemos pelo WhatsApp para confirmar." : "Pedido enviado! 💚<br>Se quiser, monte um novo pedido.") : ev ? "Nenhum item de evento ainda.<br>Volte e monte sua encomenda ✨" : nt ? "Nenhum item de Natal ainda.<br>Volte e escolha seus presentes ✨" : "Seu carrinho está vazio.<br>Volte e escolha suas delícias ✨") + '</div>';
   const temEvento = ids.some(id => CAT[id].evento);
   document.getElementById("quando").classList.toggle("oculto", !temEvento && !(nt && ids.length));
-  document.getElementById("f-data").min = nt ? diaMin(2) : ids.some(id => CAT[id].inteiro) ? diaMin(2) : diaMin(0);
+  document.getElementById("f-data").min = nt ? diaMin(0) : ids.some(id => CAT[id].inteiro) ? diaMin(2) : diaMin(0);
   if (nt) document.getElementById("f-data").max = NATAL_ULTIMO; else document.getElementById("f-data").removeAttribute("max");
   if (!ids.length && document.body.classList.contains("ver-carrinho")) {/* mantém a tela, mostra vazio */}
 }
@@ -730,7 +730,7 @@ function montarPedido(){
   const temNatal = ids.some(id => CAT[id].ctx === "natal");
   const qn = modo() === "Entrega" ? "entrega" : "retirada";
   if (temNatal && (!$("f-data").value || !$("f-hora").value)) falta.push("data e horário da " + qn);
-  else if (temNatal && ($("f-data").value < diaMin(2) || $("f-data").value > NATAL_ULTIMO)) falta.push("data da " + qn + " com pelo menos 2 dias de antecedência (até 24/12)");
+  else if (temNatal && ($("f-data").value < diaMin(0) || $("f-data").value > NATAL_ULTIMO)) falta.push("data da " + qn + " a partir de hoje (até 24/12)");
   if (temEvento && (!$("f-data").value || !$("f-hora").value)) falta.push("data e horário do evento");
   else if (ids.some(id => CAT[id].inteiro) && $("f-data").value < diaMin(2)) falta.push("data com pelo menos 2 dias de antecedência (bolos, tortas e cheesecakes)");
   const total = ids.reduce((s, id) => s + carrinho[id] * CAT[id].preco, 0);
